@@ -436,7 +436,7 @@ function splitSolution(t){if(t.type==='route')return t.answer.map(x=>SDIR[x][2])
 const RES_RANGE=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const RES_DICT=[
 ['ess','Expressions indispensables','★',[...RES_RANGE(0,23),342,343,344,345,346,347,376,379,380,381,382,392,393,402,403,404,488,489,490,517]],
-['chat','Discussion & politesse','💬',[...RES_RANGE(147,158),...RES_RANGE(332,362),365,366,...RES_RANGE(379,404),482,488,489,490,517]],
+['chat','Discussion & politesse','💬',[...RES_RANGE(147,158),...RES_RANGE(332,362),363,365,366,...RES_RANGE(379,404),482,488,489,490,517]],
 ['dir','Directions & positions','↗',[...RES_RANGE(24,42),55,56,57,58,59,229,233,251,375,428,429,430,431,491,494,519]],
 ['transport','Transports & excursions','🚕',[...RES_RANGE(43,59),231,232,428,429,430,431,432,433,434,435,491,493,494,495,496,497,498,499,516,521]],
 ['num','Chiffres, prix & argent','123',[11,...RES_RANGE(60,97),152,232,329,330,331,417,418,419,424,425,426,427,492,500,501,502,503,504,518]],
@@ -444,9 +444,9 @@ const RES_DICT=[
 ['fruit','Fruits & légumes','🍍',[120,121,122,139,140,...RES_RANGE(299,309),145,146]],
 ['ingredients','Viandes, poissons & ingrédients','🥚',[111,113,114,115,116,117,118,119,120,139,140,145,289,290,291,292,293,294,...RES_RANGE(304,315),326,327,328]],
 ['plats','Plats thaïs & desserts','🍜',[111,112,113,141,...RES_RANGE(278,288),289,294,295,296,297,298,316,317,326,327,328]],
-['drinks','Boissons','🥤',[98,99,108,110,123,124,125,126,127,128,129,134,135,136,137,138,...RES_RANGE(254,277),377,378,485,502,511,512]],
-['hotel','Hôtel & hébergement','🏨',[18,196,198,199,200,...RES_RANGE(220,231),234,235,336,337,338,339,367,368,369,370,436,437,438,439,440,451,452,453,454,455,505,506,507,508,509,516,521]],
-['shop','Marché, achats & vêtements','🛍',[11,12,13,88,89,95,96,168,169,233,...RES_RANGE(405,427),...RES_RANGE(441,450),500,501,502,503,504,510,518,520]],
+['drinks','Boissons','🥤',[98,99,108,110,123,124,125,126,127,128,129,134,135,136,137,138,...RES_RANGE(254,277),364,377,378,485,502,511,512]],
+['hotel','Hôtel & hébergement','🏨',[18,196,198,199,200,...RES_RANGE(220,231),234,235,336,337,338,339,367,368,369,370,373,374,436,437,438,439,440,451,452,453,454,455,505,506,507,508,509,516,521]],
+['shop','Marché, achats & vêtements','🛍',[11,12,13,88,89,95,96,168,169,233,371,372,...RES_RANGE(405,427),...RES_RANGE(441,450),500,501,502,503,504,510,518,520]],
 ['colors','Couleurs & descriptions','🎨',[177,178,179,180,181,182,183,184,185,186,188,199,200,354,355,408,...RES_RANGE(409,416)]],
 ['time','Temps, jours & horaires','◷',[15,17,18,23,31,32,58,149,176,...RES_RANGE(201,219),404,494,495,497,520,521]],
 ['verbs','Verbes & mots de base','Aa',[...RES_RANGE(154,200),107,108,238,332,338,339,340,341,342,343,345,346,347,348,394,395,396,397]],
@@ -635,9 +635,9 @@ let qaIndex=0,qaSeed=0,qaBackup=null,qaCollapsed=false,qaPreview=false,qaInfo=''
 const QA_LIST=[...PGAMES.map(g=>({kind:'duo',id:g[0],name:'Duo · '+g[1]})),...[6,8,10].map(n=>({kind:'duo',id:'naval',size:n,name:'Navale · '+n+' × '+n})),...SGAMES.map(g=>({kind:'solo',id:g[0],name:'Solo · '+g[1]})),...DIALOGS.map((d,i)=>({kind:'solo',id:'dialog',dialog:i,name:'Dialogue · '+d.name})),...STORY_CASES.flatMap((d,i)=>Array.from({length:d.count},(_,j)=>({kind:'story',case:i,scene:j,name:'Dossier · '+d.title+' · scène '+(j+1)}))),...[[1,'bank','Banque 1 seconde'],[1,'quiz','Question 10 secondes'],[1,'shop','Première escale'],[7,'shop','Dernières étapes'],[12,'end','Victoire finale']].map(([round,phase,name])=>({kind:'col',round,phase,name:'Maillon fort · '+name}))];
 function qaClone(v){return JSON.parse(JSON.stringify(v))}
 function qaCloseGames(){briefClear();storyActive=false;pStopTimer();pSerial++;pGame=null;pSolo=null;splitActive=false;splitResources=[null,null];colStop();colActive=false;for(let id of ['partyArena','splitCoop','colony'])$(id).hidden=true;for(let k of ['party-open','split-open','col-open'])document.body.classList.remove(k)}
-function qaEnter(){if(qaActive)return;qaBackup={pData,libState,splitState,storyState,colState,pTab,pProfile,colConfig,mode};qaActive=true;qaCollapsed=false;qaInfo='';qaPreview=false;document.body.classList.add('qa-on');$('settings').hidden=true;$('qaToolbar').hidden=false;qaLaunch(0,pNewSeed())}
-function qaExit(){if(!qaActive)return;qaCloseGames();let b=qaBackup;pData=b.pData;libState=b.libState;splitState=b.splitState;storyState=b.storyState;colState=b.colState;pTab=b.pTab;pProfile=b.pProfile;colConfig=b.colConfig;qaActive=false;qaBackup=null;qaInfo='';$('qaToolbar').hidden=true;document.body.classList.remove('qa-on','qa-small','qa-preview');switchMode(b.mode)}
-function qaLaunch(index,seed=pNewSeed()){if(!qaActive)return;qaCloseGames();qaIndex=(index+QA_LIST.length)%QA_LIST.length;qaSeed=seed>>>0;qaInfo='';let t=QA_LIST[qaIndex];pData=qaClone(qaBackup.pData);libState=qaClone(qaBackup.libState);splitState={done:[],room:0,run:null,errors:0};storyState={runs:{},finished:[]};colState=null;pData.settings={...pData.settings,topic:qaTopic,level:qaLevel,category:'',cultureCategory:'',navSize:t.size||5,seconds:0};pData.settings.layout='opposite';colConfig={topic:qaTopic,level:qaLevel};pTab=t.kind==='solo'?'solo':'duo';pProfile=0;
+function qaEnter(){if(qaActive)return;qaBackup={pData,libState,splitState,storyState,colState,pTab,pProfile,colConfig,mode,resLast};qaActive=true;qaCollapsed=false;qaInfo='';qaPreview=false;document.body.classList.add('qa-on');$('settings').hidden=true;$('qaToolbar').hidden=false;qaLaunch(0,pNewSeed())}
+function qaExit(){if(!qaActive)return;qaCloseGames();let b=qaBackup;pData=b.pData;libState=b.libState;splitState=b.splitState;storyState=b.storyState;resLast=b.resLast;colState=b.colState;pTab=b.pTab;pProfile=b.pProfile;colConfig=b.colConfig;qaActive=false;qaBackup=null;qaInfo='';$('qaToolbar').hidden=true;document.body.classList.remove('qa-on','qa-small','qa-preview');switchMode(b.mode)}
+function qaLaunch(index,seed=pNewSeed()){if(!qaActive)return;qaCloseGames();qaIndex=(index+QA_LIST.length)%QA_LIST.length;qaSeed=seed>>>0;qaInfo='';let t=QA_LIST[qaIndex];pData=qaClone(qaBackup.pData);libState=qaClone(qaBackup.libState);splitState={done:[],room:0,run:null,errors:0};storyState={runs:{},finished:[]};resLast=[null,null];colState=null;pData.settings={...pData.settings,topic:qaTopic,level:qaLevel,category:'',cultureCategory:'',navSize:t.size||5,seconds:0};pData.settings.layout='opposite';colConfig={topic:qaTopic,level:qaLevel};pTab=t.kind==='solo'?'solo':'duo';pProfile=0;
 if(t.kind==='duo'){switchMode('party');pStart(t.id,qaSeed)}
 else if(t.kind==='solo'){switchMode('party');sStart(t.id,t.dialog??null,qaSeed)}
 else if(t.kind==='story'){switchMode('coop');storyOpen(t.case,qaSeed,t.scene)}
